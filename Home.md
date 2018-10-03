@@ -136,6 +136,7 @@ Before starting with hackathon environment you need to install ngrok (https://gi
 1. If ngrok URL is different then in core then you have to change it and download new configuration.zip Here are instructions:
     * Update ngrok link in administration in core (see [instructions](https://github.com/symbiote-h2020/SymbioteCloud/wiki/2.1-Configuration-of-NGINX#2122-updating-platform-registration))
     * Download configuration.zip as stated in [Section 1.1](#11-register-user-and-configure-your-platform)
+    * unzip the configuration files to the enabler directory from the .zip downloaded in previous step
 1. Start docker-machine by running `docker-machine start default`. Default is the name of virtual machine.
 2. Set environment variables by running `docker-machine env default` and run last line that is on the screen. Setting environment variables depends on your computer where you run docker-machine. 
 3. Run `docker swarm init` if the node is not a swarm manager.
