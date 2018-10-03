@@ -67,6 +67,11 @@ $ wget https://github.com/symbiote-h2020/SymbioteCloud/raw/master/resources/dock
 * copy the docker-compose files enablers: 
   * [docker-compose-swarm-enabler.yml](https://github.com/symbiote-h2020/SymbioteEnabler/blob/master/resources/docker/docker-compose/enabler/docker-compose-swarm-enabler.yml) for generic enabler components and 
   * [docker-compose-swarm-enabler-custom.yml](https://github.com/symbiote-h2020/SymbioteEnabler/blob/master/resources/docker/docker-compose/enabler/docker-compose-swarm-enabler-custom.yml) for custom implementation of enabler logic.
+  * here are commands for downloading: 
+```sh
+$ wget https://github.com/symbiote-h2020/SymbioteEnabler/raw/master/resources/docker/docker-compose/enabler/docker-compose-swarm-enabler.yml
+$ wget https://github.com/symbiote-h2020/SymbioteEnabler/raw/master/resources/docker/docker-compose/enabler/docker-compose-swarm-enabler-custom.yml
+```
 
 ### 2. Configuring and starting components depending on your preferred deployment
 
