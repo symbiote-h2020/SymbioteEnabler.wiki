@@ -113,6 +113,40 @@ each service is not 0.
    * `sudo service docker restart` to restart the docker service if needed and repeat the steps.
 3. Run `docker stack rm symbiote-enabler` to stop the application and remove the service stack. Services, networks, and secrets associated with the stack will be removed.
 
+##### 2.4. _Hackathon, with docker-machine (boot2docker)_  
+Before starting with hackathon environment you need to install ngrok (https://github.com/symbiote-h2020/SymbioteCloud/wiki/2.1-Configuration-of-NGINX#2121-ngrok).
+1. Run `docker swarm init` if the node is not a swarm manager.
+2. Run `docker-machine ssh default -L 0.0.0.0:8102:localhost:8102`.
+3. Run
+   * `docker stack deploy --compose-file docker-compose-swarm-L1.yml --compose-file docker-compose-ngrok-swarm-L1.yml --compose-file docker-compose-swarm-enabler.yml  --compose-file docker-compose-swarm-enabler-custom.yml symbiote-enabler` to deploy the application in L1 compliance or 
+   * `docker stack deploy --compose-file docker-compose-swarm-L2.yml --compose-file docker-compose-ngrok-swarm-L2.yml --compose-file docker-compose-swarm-enabler.yml  --compose-file docker-compose-swarm-enabler-custom.yml symbiote-app` for L2 compliance. 
+4. You can run:
+   * `docker stack ls` to list the stack and check the number of services used.
+   * `docker image ls` to check that all images have been created. It may take a while to pull all the images from DockerHub for the first time.
+   * `docker service ls` to list the services and check their status. Wait until the actual number of tasks (replicas) for
+each service is not 0.
+   * `docker logs <container_name> -f` to get access to and follow the logs of a service. A component is ready when a message similar to 'Started <component_name> in 105.045 seconds (JVM running for 112.933)' appears in the logs of the container.
+   * `sudo service docker restart` to restart the docker service if needed and repeat the steps.
+5. Run `docker stack rm symbiote-enabler` to stop the application and 
+remove the service stack. Services, networks, and secrets associated 
+with the stack will be removed.
 
+##### 2.5. [Manage resources](https://github.com/symbiote-h2020/SymbioteCloud/wiki/2.8-Manage-resources)
+
+### 3. [Test integrated resource](https://github.com/symbiote-h2020/SymbioteCloud/wiki/3-Test-integrated-resource)
+##### 3.1. [Security](https://github.com/symbiote-h2020/SymbioteCloud/wiki/3.1-Security)
+##### 3.2. [Search for resources](https://github.com/symbiote-h2020/SymbioteCloud/wiki/3.2-Search-for-resources)
+##### 3.3. [Obtaining resource access URL](https://github.com/symbiote-h2020/SymbioteCloud/wiki/3.3-Obtaining-resource-access-URL)
+##### 3.4. [Accessing the resource and actuating and invoking service for default (dummy) resources](https://github.com/symbiote-h2020/SymbioteCloud/wiki/3.4-Accessing-the-resource-and-actuating-and-invoking-service-for-default-(dummy)-resources)
+
+### 4. [Creating RAP plugin](https://github.com/symbiote-h2020/SymbioteCloud/wiki/4-Creating-RAP-plugin)
+
+##### 4.1. [Customizing internal RAP plugin](https://github.com/symbiote-h2020/SymbioteCloud/wiki/4.1-Customizing-internal-RAP-plugin)
+##### 4.2. [Using RAP plugin starter](https://github.com/symbiote-h2020/SymbioteCloud/wiki/4.2-Using-RAP-plugin-starter)
+##### 4.3. [Creating RAP plugin in other languages](https://github.com/symbiote-h2020/SymbioteCloud/wiki/4.3-Creating-RAP-plugin-in-other-languages)
+
+### 5. [Resource Description Examples](https://github.com/symbiote-h2020/SymbioteCloud/wiki/5-Resource-Description-Examples)
+##### 5.1. [JSON Description Examples](https://github.com/symbiote-h2020/SymbioteCloud/wiki/5.1-JSON-Description-Examples)
+##### 5.2. [RDF Description Examples](https://github.com/symbiote-h2020/SymbioteCloud/wiki/5.2-RDF-Description-Examples)
 ...
 **UNDER CONSTRUCTION**
