@@ -91,6 +91,14 @@ each service is not 0.
 5. Run `docker stack rm symbiote-enabler` to stop the application and remove the service stack. Services, networks, and secrets associated with the stack will be removed.
 6. You can run `docker swarm leave --force` to leave the swarm. 
 
+##### 2.2. _Production, with docker-machine (boot2docker)_     
+1. Obtain certificate as described previously in Section 2.1.1
+2. The following command maps
+   * port 443 in default docker-machine (localhost:443) to
+   * local computer at port 443 on all interfaces (0.0.0.0:443)     
+    `docker-machine ssh default -L 0.0.0.0:443:localhost:443`
+3. Run steps 2-6 as described previously in Section 2.1.
+
 
 ...
 **UNDER CONSTRUCTION**
