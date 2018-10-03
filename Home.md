@@ -57,6 +57,12 @@ $ wget https://github.com/symbiote-h2020/SymbioteCloud/raw/master/resources/dock
 $ wget https://github.com/symbiote-h2020/SymbioteCloud/raw/master/resources/docker/docker-compose/L1/docker-compose-ngrok-swarm-L1.yml
 ```
   * [docker-compose-swarm-L2.yml](https://github.com/symbiote-h2020/SymbioteCloud/blob/master/resources/docker/docker-compose/L2/docker-compose-swarm-L2.yml) and [docker-compose-prod-swarm-L2.yml](https://github.com/symbiote-h2020/SymbioteCloud/blob/master/resources/docker/docker-compose/L2/docker-compose-prod-swarm-L2.yml) for L2 integration. Also, [docker-compose-ngrok-swarm-L2.yml](https://github.com/symbiote-h2020/SymbioteCloud/blob/master/resources/docker/docker-compose/L2/docker-compose-prod-swarm-L2.yml) to run ngrok.
+    * here are commands for downloading: 
+```sh
+$ wget https://github.com/symbiote-h2020/SymbioteCloud/raw/master/resources/docker/docker-compose/L2/docker-compose-swarm-L2.yml
+$ wget https://github.com/symbiote-h2020/SymbioteCloud/raw/master/resources/docker/docker-compose/L2/docker-compose-prod-swarm-L2.yml
+$ wget https://github.com/symbiote-h2020/SymbioteCloud/raw/master/resources/docker/docker-compose/L2/docker-compose-ngrok-swarm-L2.yml
+```
 * Uncomment and configure the proxy settings in the docker compose files for L1/L2 (docker-compose-swarm-L1.yml, docker-compose-swarm-L2.yml) if you are behind a proxy.
 * copy the docker-compose files enablers: 
   * [docker-compose-swarm-enabler.yml](https://github.com/symbiote-h2020/SymbioteEnabler/blob/master/resources/docker/docker-compose/enabler/docker-compose-swarm-enabler.yml) for generic enabler components and 
