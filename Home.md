@@ -11,7 +11,7 @@ Enabler consists of:
 There are two ways to run docker:
 
 * directly (on linux)
-* docker-machine (previously boot2docker) - in virtual machine
+* docker-machine (previously boot2docker) - this can not be used on virtual machine because docker-machine starts new virtual machine
 
 This influences how to expose port in virtual machine to local machine. 
 
