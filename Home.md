@@ -64,7 +64,32 @@ Here is table with instructions based on preferred deployment:
 | **production environment** | section 2.1 | section 2.2 |
 | **hackathon environment (ngrok)** | section 2.3 | section 2.4 |
 
+##### 2.1. _Production, without docker-machine (boot2docker)_
+1. Obtain certificate as described in https://github.com/symbiote-h2020/SymbioteCloud/wiki/2.1-Configuration-of-NGINX#2111-obtaining-the-ssl-certificate
+ 
+   * Create dir nginx-certificates    
+    `$ mkdir nginx-certificates`
 
+   * Copy certificates to nginx-certificates     
+    `$ sudo cp /etc/letsencrypt/live/{your domain}/fullchain.pem nginx-certificates`     
+    `$ sudo cp /etc/letsencrypt/live/{your domain}/privkey.pem nginx-certificates`
+
+     
+2. Run `docker swarm init` if the node is not a swarm manager. We use the swarm mode so that secrets are encrypted during transit and at rest. Docker secrets are only available to swarm services and not to standalone containers.
+3. Run:
+   * `docker stack deploy --compose-file docker-compose-swarm-L1.yml --compose-file docker-compose-prod-swarm-L1.yml  --compose-file docker-compose-swarm-enabler.yml  --compose-file docker-compose-swarm-enabler-custom.yml symbiote-enabler` to deploy the application in L1 compliance or 
+   * `docker stack deploy --compose-file docker-compose-swarm-L2.yml --compose-file docker-compose-prod-swarm-L2.yml --compose-file docker-compose-swarm-enabler.yml --compose-file docker-compose-swarm-enabler-custom.yml symbiote-enabler` for L2 compliance. 
+You can change the name of the service stack (symbiote-enabler) to be used.
+
+4. You can run:
+   * `docker stack ls` to list the stack and check the number of services used.
+   * `docker image ls` to check that all images have been created. It may take a while to pull all the images from DockerHub for the first time.
+   *  `docker service ls` to list the services and check their status. Wait until the actual number of tasks (replicas) for
+each service is not 0.
+   * `docker logs <container_name> -f` to get access to and follow the logs of a service. A component is ready when a message similar to 'Started <component_name> in 105.045 seconds (JVM running for 112.933)' appears in the logs of the container.
+   * `sudo service docker restart` to restart the docker service if needed and repeat the steps.
+5. Run `docker stack rm symbiote-enabler` to stop the application and remove the service stack. Services, networks, and secrets associated with the stack will be removed.
+6. You can run `docker swarm leave --force` to leave the swarm. 
 
 
 ...
