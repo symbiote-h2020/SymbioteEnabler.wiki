@@ -61,7 +61,7 @@ Here is table with instructions based on preferred deployment:
 
 | Environment  | docker directly (on linux) | docker-machine |
 | --- | --- | --- |
-| **production environment** | section 2.1 | section 2.2 |
+| **production environment** | [section 2.1](#21-production-without-docker-machine-boot2docker) | section 2.2 |
 | **hackathon environment (ngrok)** | section 2.3 | section 2.4 |
 
 ##### 2.1. _Production, without docker-machine (boot2docker)_
