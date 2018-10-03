@@ -61,8 +61,8 @@ Here is table with instructions based on preferred deployment:
 
 | Environment  | docker directly (on linux) | docker-machine |
 | --- | --- | --- |
-| **production environment** | [section 2.1](#21-production-without-docker-machine-boot2docker) | section 2.2 |
-| **hackathon environment (ngrok)** | section 2.3 | section 2.4 |
+| **production environment** | [section 2.1](#21-production-without-docker-machine-boot2docker) | [section 2.2](#22-production-with-docker-machine-boot2docker) |
+| **hackathon environment (ngrok)** | [section 2.3](#23-hackathon-without-docker-machine-boot2docker) | [section 2.4](#24-hackathon-with-docker-machine-boot2docker) |
 
 ##### 2.1. _Production, without docker-machine (boot2docker)_
 1. Obtain certificate as described in https://github.com/symbiote-h2020/SymbioteCloud/wiki/2.1-Configuration-of-NGINX#2111-obtaining-the-ssl-certificate
