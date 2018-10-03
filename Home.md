@@ -30,6 +30,8 @@ There are also 2 ways to expose ports and provide certificates:
 ### 1. Preparation steps
 
 ##### 1.1. [Register user and configure your platform](https://github.com/symbiote-h2020/SymbioteCloud/wiki/1.1-Register-user-and-configure-platform-in-symbIoTe-Core). 
+When registering enabler make sure that the **Type** is **Enabler**.
+
 When getting the platform configuration you have to enter the following options:    
 * Compliance Level: L1 or L2 (depending on the compliance level desired)
 * Deployment Type: Docker
@@ -42,8 +44,8 @@ When getting the platform configuration you have to enter the following options:
 - curl
    
 ##### 1.3. Create folder for your deployment 
-* `mkdir symbiote-cloud` 
-* change to that directory (e.g. `cd symbiote-cloud`)
+* `mkdir enabler` 
+* change to that directory (e.g. `cd enabler`)
 * unzip the configuration files to the directory from the _.zip_ downloaded earlier 
 * copy the docker-compose files for the desired compliance level: 
   * [docker-compose-swarm-L1.yml](https://github.com/symbiote-h2020/SymbioteCloud/blob/master/resources/docker/docker-compose/L1/docker-compose-swarm-L1.yml) and [docker-compose-prod-swarm-L1.yml](https://github.com/symbiote-h2020/SymbioteCloud/blob/master/resources/docker/docker-compose/L1/docker-compose-prod-swarm-L1.yml) for L1 integration. Also, [docker-compose-ngrok-swarm-L1.yml](https://github.com/symbiote-h2020/SymbioteCloud/blob/master/resources/docker/docker-compose/L1/docker-compose-ngrok-swarm-L1.yml) to run ngrok.
@@ -58,3 +60,5 @@ Here is table with instructions based on preferred deployment:
 | --- | --- | --- |
 | **production environment** | section 2.1 | section 2.2 |
 | **hackathon environment (ngrok)** | section 2.3 | section 2.4 |
+
+
