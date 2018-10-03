@@ -140,16 +140,10 @@ with the stack will be removed.
 ##### 3.4. Accessing enabler resources
 General instructions for accessing resources are [here](https://github.com/symbiote-h2020/SymbioteCloud/wiki/3.4-Accessing-the-resource-and-actuating-and-invoking-service-for-default-(dummy)-resources)
 
-Instructions for accessing enabler resources from [EnablerLogicExample](https://github.com/symbiote-h2020/EnablerLogicExample) are [here](https://github.com/symbiote-h2020/EnablerLogicExample).
+Instructions for accessing enabler resources from [EnablerLogicExample](https://github.com/symbiote-h2020/EnablerLogicExample) are [here](https://github.com/symbiote-h2020/SymbioteEnabler/wiki/Accessing-EnablerLogicExample-resources).
 
-### 4. [Creating RAP plugin](https://github.com/symbiote-h2020/SymbioteCloud/wiki/4-Creating-RAP-plugin)
-
-##### 4.1. [Customizing internal RAP plugin](https://github.com/symbiote-h2020/SymbioteCloud/wiki/4.1-Customizing-internal-RAP-plugin)
-##### 4.2. [Using RAP plugin starter](https://github.com/symbiote-h2020/SymbioteCloud/wiki/4.2-Using-RAP-plugin-starter)
-##### 4.3. [Creating RAP plugin in other languages](https://github.com/symbiote-h2020/SymbioteCloud/wiki/4.3-Creating-RAP-plugin-in-other-languages)
+### 4. [Creating Custom Enabler Logic](https://github.com/symbiote-h2020/EnablerLogic)
 
 ### 5. [Resource Description Examples](https://github.com/symbiote-h2020/SymbioteCloud/wiki/5-Resource-Description-Examples)
 ##### 5.1. [JSON Description Examples](https://github.com/symbiote-h2020/SymbioteCloud/wiki/5.1-JSON-Description-Examples)
 ##### 5.2. [RDF Description Examples](https://github.com/symbiote-h2020/SymbioteCloud/wiki/5.2-RDF-Description-Examples)
-...
-**UNDER CONSTRUCTION**
