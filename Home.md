@@ -137,7 +137,10 @@ with the stack will be removed.
 ##### 3.1. [Security](https://github.com/symbiote-h2020/SymbioteCloud/wiki/3.1-Security)
 ##### 3.2. [Search for resources](https://github.com/symbiote-h2020/SymbioteCloud/wiki/3.2-Search-for-resources)
 ##### 3.3. [Obtaining resource access URL](https://github.com/symbiote-h2020/SymbioteCloud/wiki/3.3-Obtaining-resource-access-URL)
-##### 3.4. [Accessing the resource and actuating and invoking service for default (dummy) resources](https://github.com/symbiote-h2020/SymbioteCloud/wiki/3.4-Accessing-the-resource-and-actuating-and-invoking-service-for-default-(dummy)-resources)
+##### 3.4. Accessing enabler resources
+General instructions for accessing resources are [here](https://github.com/symbiote-h2020/SymbioteCloud/wiki/3.4-Accessing-the-resource-and-actuating-and-invoking-service-for-default-(dummy)-resources)
+
+Instructions for accessing enabler resources from [EnablerLogicExample](https://github.com/symbiote-h2020/EnablerLogicExample) are [here](https://github.com/symbiote-h2020/EnablerLogicExample).
 
 ### 4. [Creating RAP plugin](https://github.com/symbiote-h2020/SymbioteCloud/wiki/4-Creating-RAP-plugin)
 
