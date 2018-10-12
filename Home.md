@@ -1,17 +1,17 @@
 Enabler consists of:
 
-- all components from [SymbioteCloud](https://github.com/symbiote-h2020/SymbioteCloud)
+- all L1 components from [SymbioteCloud](https://github.com/symbiote-h2020/SymbioteCloud)
 - EnablerResourceManager
 - EnablerPlatformProxy
 - DomainSpecificInterface (this is specific for each enabler)
-- one or more EnablerLogic (project EnablerLogic is library for implementing specific one).
+- one or more [EnablerLogic](https://github.com/symbiote-h2020/EnablerLogic) (project EnablerLogic is library for implementing specific one).
 
 # Deploying enabler with Docker
 
 There are two ways to run docker:
 
 * directly (on linux)
-* docker-machine (previously boot2docker) - this can not be used on virtual machine because docker-machine starts new virtual machine
+* docker-machine (previously boot2docker). **_ATTENTION:_** this can not be used on virtual machine because docker-machine starts new virtual machine
 
 This influences how to expose port in virtual machine to local machine. 
 
@@ -22,8 +22,8 @@ There are also 2 ways to expose ports and provide certificates:
     * machine that you are deploying needs to have public IP address
     * machine needs to have valid DNS address
     * certificate for HTTPS need to be obtained (you can obtain free certificate by using Let’s Encrypt - will be explained later in document)
-  * ports from docker containers will mapped only to localhost and only port 443 will be 
-* hackaton (ngrok) environment
+  * ports from docker containers will mapped only to localhost and only port 443 will be exposed
+* hackathon (ngrok) environment
   * this is suitable for testing and to run everything in local machine
   * it is using ngrok tool to expose HTTPS port on the Internet
 
@@ -33,10 +33,9 @@ There are also 2 ways to expose ports and provide certificates:
 When registering enabler make sure that the **Type** is **Enabler**.
 
 When getting the platform configuration you have to enter the following options:    
-* Compliance Level: L1 or L2 (depending on the compliance level desired)
 * Deployment Type: Docker
 
-##### 1.2. Install prerequisites: 
+##### 1.2. Installation prerequisites: 
 - docker (18.03.x), 
 - docker-compose (1.21.x), 
 - docker-machine (0.14.x),
@@ -86,18 +85,17 @@ Here is table with instructions based on preferred deployment:
 ##### 2.1. _Production, without docker-machine (boot2docker)_
 1. Obtain certificate as described in https://github.com/symbiote-h2020/SymbioteCloud/wiki/2.1-Configuration-of-NGINX#2111-obtaining-the-ssl-certificate
  
-   * Create dir nginx-certificates    
+   * Create a directory _nginx-certificates_ inside your enabler's directory 
     `$ mkdir nginx-certificates`
 
-   * Copy certificates to nginx-certificates     
+   * Copy certificates to nginx-certificates. e.g. for Let's Encrypt you have to do the following:     
     `$ sudo cp /etc/letsencrypt/live/{your domain}/fullchain.pem nginx-certificates`     
     `$ sudo cp /etc/letsencrypt/live/{your domain}/privkey.pem nginx-certificates`
 
      
 2. Run `docker swarm init` if the node is not a swarm manager. We use the swarm mode so that secrets are encrypted during transit and at rest. Docker secrets are only available to swarm services and not to standalone containers.
-3. Run:
-   * `docker stack deploy --compose-file docker-compose-swarm-L1.yml --compose-file docker-compose-prod-swarm-L1.yml  --compose-file docker-compose-swarm-enabler.yml  --compose-file docker-compose-swarm-enabler-custom.yml symbiote-enabler` to deploy the application in L1 compliance or 
-   * `docker stack deploy --compose-file docker-compose-swarm-L2.yml --compose-file docker-compose-prod-swarm-L2.yml --compose-file docker-compose-swarm-enabler.yml --compose-file docker-compose-swarm-enabler-custom.yml symbiote-enabler` for L2 compliance. 
+3. To deploy the enabler you can run the following command:    
+`docker stack deploy --compose-file docker-compose-swarm-L1.yml --compose-file docker-compose-prod-swarm-L1.yml  --compose-file docker-compose-swarm-enabler.yml  --compose-file docker-compose-swarm-enabler-custom.yml symbiote-enabler`   
 You can change the name of the service stack (symbiote-enabler) to be used.
 
 4. You can run:
@@ -105,7 +103,7 @@ You can change the name of the service stack (symbiote-enabler) to be used.
    * `docker image ls` to check that all images have been created. It may take a while to pull all the images from DockerHub for the first time.
    *  `docker service ls` to list the services and check their status. Wait until the actual number of tasks (replicas) for
 each service is not 0.
-   * `docker logs <container_name> -f` to get access to and follow the logs of a service. A component is ready when a message similar to 'Started <component_name> in 105.045 seconds (JVM running for 112.933)' appears in the logs of the container.
+   * `docker logs <container_name> -f` to get access to and follow the logs of a service. A component is ready when a message similar to `Started <component_name> in 105.045 seconds (JVM running for 112.933)` appears in the logs of the container.
    * `sudo service docker restart` to restart the docker service if needed and repeat the steps.
 5. Run `docker stack rm symbiote-enabler` to stop the application and remove the service stack. Services, networks, and secrets associated with the stack will be removed.
 6. You can run `docker swarm leave --force` to leave the swarm. 
@@ -120,41 +118,44 @@ each service is not 0.
 
 ##### 2.3. _Hackathon, without docker-machine (boot2docker)_    
 Before starting with hackathon environment you need to install ngrok (https://github.com/symbiote-h2020/SymbioteCloud/wiki/2.1-Configuration-of-NGINX#2121-ngrok).
-1. Run 
-   * `docker stack deploy --compose-file docker-compose-swarm-L1.yml --compose-file docker-compose-ngrok-swarm-L1.yml --compose-file docker-compose-swarm-enabler.yml  --compose-file docker-compose-swarm-enabler-custom.yml symbiote-enabler` to deploy the application in L1 compliance or 
-   * `docker stack deploy --compose-file docker-compose-swarm-L2.yml --compose-file docker-compose-ngrok-swarm-L2.yml --compose-file docker-compose-swarm-enabler.yml  --compose-file docker-compose-swarm-enabler-custom.yml symbiote-enabler` for L2 compliance. 
-2. You can run:
+1. Run `docker swarm init` if the node is not a swarm manager. We use the swarm mode so that secrets are encrypted during transit and at rest. Docker secrets are only available to swarm services and not to standalone containers.
+2. To deploy the enabler you can simply run:    
+`docker stack deploy --compose-file docker-compose-swarm-L1.yml --compose-file docker-compose-ngrok-swarm-L1.yml --compose-file docker-compose-swarm-enabler.yml  --compose-file docker-compose-swarm-enabler-custom.yml symbiote-enabler`   
+You can change the name of the service stack (symbiote-enabler) to be used.
+
+3. You can run:
    * `docker stack ls` to list the stack and check the number of services used.
    * `docker image ls` to check that all images have been created. It may take a while to pull all the images from DockerHub for the first time.
    * `docker service ls` to list the services and check their status. Wait until the actual number of tasks (replicas) for
 each service is not 0.
    * `docker logs <container_name> -f` to get access to and follow the logs of a service. A component is ready when a message similar to 'Started <component_name> in 105.045 seconds (JVM running for 112.933)' appears in the logs of the container.
    * `sudo service docker restart` to restart the docker service if needed and repeat the steps.
-3. Run `docker stack rm symbiote-enabler` to stop the application and remove the service stack. Services, networks, and secrets associated with the stack will be removed.
+4. Run `docker stack rm symbiote-enabler` to stop the application and remove the service stack. Services, networks, and secrets associated with the stack will be removed.
+6. You can run `docker swarm leave --force` to leave the swarm. 
 
 ##### 2.4. _Hackathon, with docker-machine (boot2docker)_  
 Before starting with hackathon environment you need to install ngrok (https://github.com/symbiote-h2020/SymbioteCloud/wiki/2.1-Configuration-of-NGINX#2121-ngrok).
-1. If ngrok URL is different then in core then you have to change it and download new configuration.zip Here are instructions:
+1. _**Attention:**_ If ngrok URL is different then in core then you have to change it and download new configuration.zip. Here are instructions:
     * Update ngrok link in administration in core (see [instructions](https://github.com/symbiote-h2020/SymbioteCloud/wiki/2.1-Configuration-of-NGINX#2122-updating-platform-registration))
     * Download configuration.zip as stated in [Section 1.1](#11-register-user-and-configure-your-platform)
-    * unzip the configuration files to the enabler directory from the .zip downloaded in previous step
-1. Start docker-machine by running `docker-machine start default`. Default is the name of virtual machine.
-2. Set environment variables by running `docker-machine env default` and run last line that is on the screen. Setting environment variables depends on your computer where you run docker-machine. 
-3. Run `docker swarm init` if the node is not a swarm manager.
-4. Run `docker-machine ssh default -L 0.0.0.0:8102:localhost:8102`.
-5. Run
-   * `docker stack deploy --compose-file docker-compose-swarm-L1.yml --compose-file docker-compose-ngrok-swarm-L1.yml --compose-file docker-compose-swarm-enabler.yml  --compose-file docker-compose-swarm-enabler-custom.yml symbiote-enabler` to deploy the application in L1 compliance or 
-   * `docker stack deploy --compose-file docker-compose-swarm-L2.yml --compose-file docker-compose-ngrok-swarm-L2.yml --compose-file docker-compose-swarm-enabler.yml  --compose-file docker-compose-swarm-enabler-custom.yml symbiote-app` for L2 compliance. 
-6. You can run:
+    * Unzip the configuration files to the enabler directory from the .zip downloaded in previous step
+2. Start docker-machine by running `docker-machine start default`. Default is the name of virtual machine.
+3. Set environment variables by running `docker-machine env default` and run last line that is on the screen. Setting environment variables depends on your computer where you run docker-machine. 
+4. Run `docker swarm init` if the node is not a swarm manager.
+5. Run `docker-machine ssh default -L 0.0.0.0:8102:localhost:8102`.
+6. To deploy the enabler run:    
+`docker stack deploy --compose-file docker-compose-swarm-L1.yml --compose-file docker-compose-ngrok-swarm-L1.yml --compose-file docker-compose-swarm-enabler.yml  --compose-file docker-compose-swarm-enabler-custom.yml symbiote-enabler`   
+You can change the name of the service stack (symbiote-enabler) to be used.
+
+7. You can run:   
    * `docker stack ls` to list the stack and check the number of services used.
    * `docker image ls` to check that all images have been created. It may take a while to pull all the images from DockerHub for the first time.
    * `docker service ls` to list the services and check their status. Wait until the actual number of tasks (replicas) for
 each service is not 0.
-   * `docker logs <container_name> -f` to get access to and follow the logs of a service. A component is ready when a message similar to 'Started <component_name> in 105.045 seconds (JVM running for 112.933)' appears in the logs of the container.
+   * `docker logs <container_name> -f` to get access to and follow the logs of a service. A component is ready when a message similar to `Started <component_name> in 105.045 seconds (JVM running for 112.933)` appears in the logs of the container.
    * `sudo service docker restart` to restart the docker service if needed and repeat the steps.
-6. Run `docker stack rm symbiote-enabler` to stop the application and 
-remove the service stack. Services, networks, and secrets associated 
-with the stack will be removed.
+8. Run `docker stack rm symbiote-enabler` to stop the application and remove the service stack. Services, networks, and secrets associated with the stack will be removed.
+9. You can run `docker swarm leave --force` to leave the swarm. 
 
 ##### 2.5. [Manage resources](https://github.com/symbiote-h2020/SymbioteCloud/wiki/2.8-Manage-resources)
 
