@@ -84,7 +84,7 @@ Here is table with instructions based on preferred deployment:
      
 2. Run `docker swarm init` if the node is not a swarm manager. We use the swarm mode so that secrets are encrypted during transit and at rest. Docker secrets are only available to swarm services and not to standalone containers.
 3. To deploy the enabler you can run the following command:    
-`docker stack deploy --compose-file docker-compose-swarm-L1.yml --compose-file docker-compose-prod-swarm-L1.yml  --compose-file docker-compose-swarm-enabler.yml  --compose-file docker-compose-swarm-enabler-custom.yml symbiote-enabler`   
+`docker stack deploy -c docker-compose-swarm-enabler.yml -c docker-compose-prod-swarm-L1.yml -c docker-compose-swarm-enabler-custom.yml symbiote-enabler`   
 You can change the name of the service stack (symbiote-enabler) to be used.
 
 4. You can run:
@@ -109,7 +109,7 @@ each service is not 0.
 Before starting with hackathon environment you need to install ngrok (https://github.com/symbiote-h2020/SymbioteCloud/wiki/2.1-Configuration-of-NGINX#2121-ngrok).
 1. Run `docker swarm init` if the node is not a swarm manager. We use the swarm mode so that secrets are encrypted during transit and at rest. Docker secrets are only available to swarm services and not to standalone containers.
 2. To deploy the enabler you can simply run:    
-`docker stack deploy --compose-file docker-compose-swarm-L1.yml --compose-file docker-compose-ngrok-swarm-L1.yml --compose-file docker-compose-swarm-enabler.yml  --compose-file docker-compose-swarm-enabler-custom.yml symbiote-enabler`   
+`docker stack deploy -c docker-compose-swarm-enabler.yml -c docker-compose-ngrok-swarm-L1.yml -c docker-compose-swarm-enabler-custom.yml symbiote-enabler`   
 You can change the name of the service stack (symbiote-enabler) to be used.
 
 3. You can run:
@@ -133,7 +133,7 @@ Before starting with hackathon environment you need to install ngrok (https://gi
 4. Run `docker swarm init` if the node is not a swarm manager.
 5. Run `docker-machine ssh default -L 0.0.0.0:8102:localhost:8102`.
 6. To deploy the enabler run:    
-`docker stack deploy --compose-file docker-compose-swarm-L1.yml --compose-file docker-compose-ngrok-swarm-L1.yml --compose-file docker-compose-swarm-enabler.yml  --compose-file docker-compose-swarm-enabler-custom.yml symbiote-enabler`   
+`docker stack deploy -c docker-compose-swarm-enabler.yml -c docker-compose-ngrok-swarm-L1.yml -c docker-compose-swarm-enabler-custom.yml symbiote-enabler`   
 You can change the name of the service stack (symbiote-enabler) to be used.
 
 7. You can run:   
