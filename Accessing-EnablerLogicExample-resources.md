@@ -57,3 +57,33 @@ Access-Control-Allow-Headers: Origin, Content-Type, X-Auth-Token
 x-auth-response: eyJhbGciOiJFUzI1NiJ9.eyJoYXNoIjoiMGYzMzdiYzM2ZjZjYTcxY2E1NmEzZmVlNGIzNzE0MWY0YWZiMGY0NzY3ZmRhODM5ZDgxNThhNjhkYjhhZmY2MyIsInRpbWVzdGFtcCI6IjE1MzkzNDU0NjQ1MjMifQ.qW8c9YXXMgncRptcAJiP_1oiKl3imsDqQiyL_nQrlgPYh7ns5H2V5j3nfHHC5T2OEtDeLzLRZLKWyZIUoSearA
 ```
 # Invoking service
+
+### HTTP request
+```
+PUT /rap/Services('5bbc042a4f5ab05629acc3ed') HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+x-auth-timestamp: 1539424881000
+x-auth-1: {"token":"eyJhbGciOiJFUzI1NiJ9.eyJ0dHlwIjoiSE9NRSIsInN1YiI6ImVwcCIsImlwayI6Ik1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRVRHREp3NWUwcFJyUEwzMlgwbWRxUEp3WWJKeWt0dG11aTJjWXZNQ0k5ekhhcEVzV1JiTXFYNlMxUW1RNE50OVQvMExsSzI0ZEwzUjJjL3NSdFowbWlBPT0iLCJpc3MiOiJ4bmdlbmFibGVyIiwiZXhwIjoxNTM5NDI0OTI4LCJpYXQiOjE1Mzk0MjQ4NjgsImp0aSI6IjEwOTcwODY5NDYiLCJzcGsiOiJNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUVQcFI2QjNRNitTSWRwU3NZZHJSLzlJNTBVRGgrcXUwZVRCNVh3RGU3TzVYMWZpaWtxUHBna3NNdXRJSHduN1VIeWExUFZQSUh1YTNKRjM0RmxST3hqdz09In0.uKwwatU0uOISWo1g_Iu9AiIoWlCnHMbMctG4AWShqWkmBdkZ40T-StoqvzjPeRTDNG7Jpp75uo3UxkW7CFWKuA","authenticationChallenge":"eyJhbGciOiJFUzI1NiJ9.eyJqdGkiOiItOTc0Njc5NDgiLCJzdWIiOiIxMDk3MDg2OTQ2IiwiaXNzIjoiZXBwIiwiaXBrIjoiTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFUHBSNkIzUTYrU0lkcFNzWWRyUi85STUwVURoK3F1MGVUQjVYd0RlN081WDFmaWlrcVBwZ2tzTXV0SUh3bjdVSHlhMVBWUElIdWEzSkYzNEZsUk94anc9PSIsImhhc2giOiJmMzIwYmVjMjI0ZGMzNWY4Mzc5NWQ2MWQyMWUyZmQ5NmRiNzI5YjZkNGVjYTI2NzkyOGIzY2M1OWIxYjUwYTBmIiwiaWF0IjoxNTM5NDI0ODgxLCJleHAiOjE1Mzk0MjQ5NDF9.oWpogDikAfu5J2z-sm-ygJDUOpRFC-rf_1J78fISEAcYsl8e9HMcXi-XdXMFf7MozqzMGxekFweq8blLKuSNVg","clientCertificate":"","clientCertificateSigningAAMCertificate":"","foreignTokenIssuingAAMCertificate":""}
+x-auth-size: 1
+User-Agent: Java/1.8.0_171
+Host: 2c1db636.ngrok.io
+Content-Length: 26
+
+[{"humidityTarget":"OFF"}]
+```
+
+### HTTP response
+```
+HTTP/1.1 200 
+Server: nginx/1.15.2
+Date: Sat, 13 Oct 2018 10:01:23 GMT
+Content-Type: application/json;charset=UTF-8
+Content-Length: 4
+Connection: keep-alive
+Access-Control-Allow-Methods: OPTIONS, GET, POST, PUT
+Access-Control-Allow-Headers: Origin, Content-Type, X-Auth-Token
+x-auth-response: eyJhbGciOiJFUzI1NiJ9.eyJoYXNoIjoiZDE2YmFlNDk0ZDdjMGY1N2Y3YzY1ZDdiZWJhOTA1NzE0NTE2NzYwYWRiZGY5MmQzYjU3NTEwYjhlZWEyZGI1YyIsInRpbWVzdGFtcCI6IjE1Mzk0MjQ4ODM3MzUifQ.kV6ZOFZnceHF6Iae7yvsZWCXwgyEVbYxyq9T9mfSyoyq9-Kp-n4LdClH5dvW9ITKCgWbXgZfIh4bTStrTdE93A
+
+"ok"
+```
