@@ -4,7 +4,7 @@ Here are examples of requests and responses for 3 resources that are exposed by 
 
 # Actuating Air Condition (AC)
 
-## HTTP request
+### HTTP request
 ```
 PUT /rap/Actuators('5bbc042a4f5ab05629acc3eb') HTTP/1.1
 Accept: application/json
@@ -17,5 +17,17 @@ Host: 2c1db636.ngrok.io
 Content-Length: 35
 
 { "OnOffCapability":[{"on":false}]}
+```
+
+### HTTP response
+```
+HTTP/1.1 204 
+Server: nginx/1.15.2
+Date: Fri, 12 Oct 2018 11:57:44 GMT
+Content-Type: application/json;charset=UTF-8
+Connection: keep-alive
+Access-Control-Allow-Methods: OPTIONS, GET, POST, PUT
+Access-Control-Allow-Headers: Origin, Content-Type, X-Auth-Token
+x-auth-response: eyJhbGciOiJFUzI1NiJ9.eyJoYXNoIjoiMGYzMzdiYzM2ZjZjYTcxY2E1NmEzZmVlNGIzNzE0MWY0YWZiMGY0NzY3ZmRhODM5ZDgxNThhNjhkYjhhZmY2MyIsInRpbWVzdGFtcCI6IjE1MzkzNDU0NjQ1MjMifQ.qW8c9YXXMgncRptcAJiP_1oiKl3imsDqQiyL_nQrlgPYh7ns5H2V5j3nfHHC5T2OEtDeLzLRZLKWyZIUoSearA
 ```
 # Invoking service
