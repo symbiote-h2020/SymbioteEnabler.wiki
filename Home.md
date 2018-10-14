@@ -162,6 +162,8 @@ Instructions for accessing enabler resources from [EnablerLogicExample](https://
 
 ### 4. [Creating Custom Enabler Logic](https://github.com/symbiote-h2020/EnablerLogic)
 
+During the development and testing it is convenient to run enabler logic in IDE on local machine. In that case follow steps in [this document](https://github.com/symbiote-h2020/SymbioteEnabler/wiki/Running-Custom-Enabler-Logic-from-IDE).
+
 ### 5. [Resource Description Examples](https://github.com/symbiote-h2020/SymbioteCloud/wiki/5-Resource-Description-Examples)
 ##### 5.1. [JSON Description Examples](https://github.com/symbiote-h2020/SymbioteCloud/wiki/5.1-JSON-Description-Examples)
 ##### 5.2. [RDF Description Examples](https://github.com/symbiote-h2020/SymbioteCloud/wiki/5.2-RDF-Description-Examples)
