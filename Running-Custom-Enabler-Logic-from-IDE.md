@@ -85,8 +85,8 @@ docker stack deploy -c docker-compose-swarm-enabler-local.yml -c docker-compose-
 ```
 spring.application.name=EnablerLogicExample
 spring.cloud.config.uri=http://localhost:8888
+spring.profiles.active=localhost
 ```
 
-- Change `localhost` to the name of server where is your docker
+- Change `localhost` in `spring.cloud.config.uri` to the name of server where is your docker. The other `localhost` leave as is.
 - Change `EnablerLogicExample` to the name of your custom enabler logic name
-
