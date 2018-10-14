@@ -39,6 +39,7 @@ spring.rabbitmq.host=localhost
 ```
   - This file is fine if you run docker in the same machine as IDE
   - If your docker is on remote machine you need to change `localhost` to the name of remote machine.
+  - If your enabler logic name is different change the name of the file
 
 ### 3. Create file `docker-compose-swarm-enabler-local.yml` 
 Copy file `docker-compose-swarm-enabler.yml` to `docker-compose-swarm-enabler-local.yml` and in new file add in appropriate place following:
@@ -56,6 +57,8 @@ secrets:
 ...
 ```
 
+- Modify content of the file according to the name of the file in the step 2.
+
 ### 4. Running swarm stack
 Instead of command for running stack now you need to use following command:
 
@@ -68,9 +71,22 @@ docker stack deploy -c docker-compose-swarm-enabler-local.yml -c docker-compose-
       
       run similar to this to see logs `docker logs symbiote-enabler_symbiote-enablerconfig.1.gp6sd79jss7yj1e48ug4ji297 -f`
 
-    - send request to config server by running `curl http://localhost:8888/EnablerLogicExample/localhost | json_pp | grep spring.rabbitmq.host` or by using Postman to send HTTP GET ti the same URL and find line with:
+    - send request to config server by running `curl http://localhost:8888/EnablerLogicExample/localhost | json_pp | grep spring.rabbitmq.host` or by using Postman to send HTTP GET to the same URL and find line with:
 
       Line: `spring.rabbitmq.host" : "localhost",`
 
       This means that Rabbit is configured at localhost as expected. If you changed value in step 2 then this value needs to be here.
+        - Change the URL to the name of custom enabler logic name
+
+### 5. Creating Properties in Enabler Logic project
+
+- In the root of the project create file `bootstrap.proparties` with following content:
+
+```
+spring.application.name=EnablerLogicExample
+spring.cloud.config.uri=http://localhost:8888
+```
+
+- Change `localhost` to the name of server where is your docker
+- Change `EnablerLogicExample` to the name of your custom enabler logic name
 
