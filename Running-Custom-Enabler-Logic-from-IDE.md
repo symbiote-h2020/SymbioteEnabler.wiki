@@ -30,3 +30,10 @@ secrets:
 ...
 ```
 
+3. Running swarm stack. Instead of command for running stack now you need to use following command:
+
+```
+docker stack deploy -c docker-compose-swarm-enabler-local.yml -c docker-compose-ngrok-swarm-L1.yml  symbiote-enabler
+```
+
+4. 
