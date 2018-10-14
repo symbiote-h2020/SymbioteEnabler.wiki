@@ -26,8 +26,7 @@ services:
 ...
 secrets:
   enablerdevconfig:
-    file: ./EnablerLogicExample-localhost.properties
+    file: ./EnablerConfigProperties/EnablerLogicExample-localhost.properties
 ...
 ```
-
 
