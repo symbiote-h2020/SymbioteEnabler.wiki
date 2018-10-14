@@ -90,3 +90,7 @@ spring.profiles.active=localhost
 
 - Change `localhost` in `spring.cloud.config.uri` to the name of server where is your docker. The other `localhost` leave as is.
 - Change `EnablerLogicExample` to the name of your custom enabler logic name
+
+### 6. Running Enabler Logic in IDE
+
+Run class with `main` method. In our example it is `eu.h2020.symbiote.ele.EnablerLogicExample`.
