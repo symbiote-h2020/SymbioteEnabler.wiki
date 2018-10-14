@@ -4,7 +4,8 @@ This document is explaining procedure for EnablerLogicExample but you need to ch
 
 In order to run EnablerLogic from your IDE you need to do following:
 
-4. Mapping ports
+### 1. Mapping ports
+
 **ATTENTION:** If you use docker directly (not using docker-machine) and docker is in the same machine as IDE then you can skip this step
 
 - You need to map port from virtual machine (in docker-machine) to local computer.
@@ -27,7 +28,8 @@ $ docker-machine ssh default -L 0.0.0.0:8001:localhost:8001
 - For Windows use
 
 
-2. Create properties file for running in IDE. Name the property file `EnablerLogicExample-localhost.properties` with following content:
+### 2. Create properties file for running in IDE 
+Name the property file `EnablerLogicExample-localhost.properties` with following content:
 
 ```
 logging.level.eu.h2020.symbiote=DEBUG
@@ -38,7 +40,8 @@ spring.rabbitmq.host=localhost
   - This file is fine if you run docker in the same machine as IDE
   - If your docker is on remote machine you need to change `localhost` to the name of remote machine.
 
-3. Copy file `docker-compose-swarm-enabler.yml` to `docker-compose-swarm-enabler-local.yml` and in new file add in appropriate place following:
+### 3. Create file `docker-compose-swarm-enabler-local.yml` 
+Copy file `docker-compose-swarm-enabler.yml` to `docker-compose-swarm-enabler-local.yml` and in new file add in appropriate place following:
 ```
 ...
 services:
@@ -53,7 +56,8 @@ secrets:
 ...
 ```
 
-4. Running swarm stack. Instead of command for running stack now you need to use following command:
+### 4. Running swarm stack
+Instead of command for running stack now you need to use following command:
 
 ```
 docker stack deploy -c docker-compose-swarm-enabler-local.yml -c docker-compose-ngrok-swarm-L1.yml  symbiote-enabler
@@ -65,7 +69,6 @@ docker stack deploy -c docker-compose-swarm-enabler-local.yml -c docker-compose-
     - send request to config server by running `curl http://localhost:8888/EnablerLogicExample/localhost | json_pp | grep spring.rabbitmq.host` or by using Postman to send HTTP GET ti the same URL and find line with:
       Line: `spring.rabbitmq.host" : "localhost",`
       This means that Rabbit is configured at localhost as expected. If you changed value in step 2 then this value needs to be here.
-
 
 
 
