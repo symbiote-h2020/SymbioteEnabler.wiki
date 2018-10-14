@@ -4,7 +4,30 @@ This document is explaining procedure for EnablerLogicExample but you need to ch
 
 In order to run EnablerLogic from your IDE you need to do following:
 
-1. Create properties file for running in IDE. Name the property file `EnablerLogicExample-localhost.properties` with following content:
+4. Mapping ports
+**ATTENTION:** If you use docker directly (not using docker-machine) and docker is in the same machine as IDE then you can skip this step
+
+- You need to map port from virtual machine (in docker-machine) to local computer.
+  - ports 5671 and 5672 for symbiote-rabbitmq - needed for every enabler logic
+  - port 8888 for symbiote-enablerconfig - needed for very enabler logic
+  - port 8001 for symbiote-rh - needed for EnablerLogicEaxample for registering resources
+  - port 8080 for symbiote-aam - not needed for EnablerLogicEaxample - can be used for creating new local user
+
+
+
+- For Linux/Unix/Mac OSX run following commands each in different terminal:
+
+```
+$ docker-machine ssh default -L 0.0.0.0:5671:localhost:5671
+$ docker-machine ssh default -L 0.0.0.0:5672:localhost:5672
+$ docker-machine ssh default -L 0.0.0.0:8888:localhost:8888
+$ docker-machine ssh default -L 0.0.0.0:8001:localhost:8001
+```
+
+- For Windows use
+
+
+2. Create properties file for running in IDE. Name the property file `EnablerLogicExample-localhost.properties` with following content:
 
 ```
 logging.level.eu.h2020.symbiote=DEBUG
@@ -15,7 +38,7 @@ spring.rabbitmq.host=localhost
   - This file is fine if you run docker in the same machine as IDE
   - If your docker is on remote machine you need to change `localhost` to the name of remote machine.
 
-2. Copy file `docker-compose-swarm-enabler.yml` to `docker-compose-swarm-enabler-local.yml` and in new file add in appropriate place following:
+3. Copy file `docker-compose-swarm-enabler.yml` to `docker-compose-swarm-enabler-local.yml` and in new file add in appropriate place following:
 ```
 ...
 services:
@@ -30,10 +53,19 @@ secrets:
 ...
 ```
 
-3. Running swarm stack. Instead of command for running stack now you need to use following command:
+4. Running swarm stack. Instead of command for running stack now you need to use following command:
 
 ```
 docker stack deploy -c docker-compose-swarm-enabler-local.yml -c docker-compose-ngrok-swarm-L1.yml  symbiote-enabler
 ```
 
-4. 
+  - Checking that configuration is OK
+    - Look in log to see message similar to *Started EnablerConfigServiceApplication in 59.881 seconds (JVM running for 73.967)*
+      run similar to `docker logs symbiote-enabler_symbiote-enablerconfig.1.gp6sd79jss7yj1e48ug4ji297 -f`
+    - send request to config server by running `curl http://localhost:8888/EnablerLogicExample/localhost | json_pp | grep spring.rabbitmq.host` or by using Postman to send HTTP GET ti the same URL and find line with:
+      Line: `spring.rabbitmq.host" : "localhost",`
+      This means that Rabbit is configured at localhost as expected. If you changed value in step 2 then this value needs to be here.
+
+
+
+
