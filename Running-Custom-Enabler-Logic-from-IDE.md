@@ -35,10 +35,10 @@ Besides previous steps you need to forward ports from your local machine to remo
 - For Linux/Unix/Mac OSX - run command in separate terminals:
 
 ```
-$ ssh -L 5671:localhost: 5671 user-name@remote-host
-$ ssh -L 5672:localhost: 5672 user-name@remote-host
-$ ssh -L 8888:localhost: 8888 user-name@remote-host
-$ ssh -L 8001:localhost: 8001 user-name@remote-host
+$ ssh -L 5671:localhost:5671 user-name@remote-host
+$ ssh -L 5672:localhost:5672 user-name@remote-host
+$ ssh -L 8888:localhost:8888 user-name@remote-host
+$ ssh -L 8001:localhost:8001 user-name@remote-host
 ```
 
 - For Windows - use Putty and make port forwarding
