@@ -26,10 +26,10 @@ $ docker-machine ssh default -L 0.0.0.0:8001:localhost:8001
 ```
 
 - For Windows use
-
+***TODO***
 
 ### 2. Create properties file for running in IDE 
-Name the property file `EnablerLogicExample-localhost.properties` with following content:
+Create property file `EnablerLogicProperties/EnablerLogicExample-localhost.properties` with following content:
 
 ```
 logging.level.eu.h2020.symbiote=DEBUG
@@ -69,6 +69,4 @@ docker stack deploy -c docker-compose-swarm-enabler-local.yml -c docker-compose-
     - send request to config server by running `curl http://localhost:8888/EnablerLogicExample/localhost | json_pp | grep spring.rabbitmq.host` or by using Postman to send HTTP GET ti the same URL and find line with:
       Line: `spring.rabbitmq.host" : "localhost",`
       This means that Rabbit is configured at localhost as expected. If you changed value in step 2 then this value needs to be here.
-
-
 
