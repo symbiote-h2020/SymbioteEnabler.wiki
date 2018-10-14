@@ -64,7 +64,7 @@ docker stack deploy -c docker-compose-swarm-enabler-local.yml -c docker-compose-
 ```
 
   - Checking that configuration is OK
-    - Look in log to see message similar to ***Started EnablerConfigServiceApplication in 59.881 seconds (JVM running for 73.967)***
+    - Look in log to see message similar to _Started EnablerConfigServiceApplication in 59.881 seconds (JVM running for 73.967)_
       run similar to `docker logs symbiote-enabler_symbiote-enablerconfig.1.gp6sd79jss7yj1e48ug4ji297 -f`
     - send request to config server by running `curl http://localhost:8888/EnablerLogicExample/localhost | json_pp | grep spring.rabbitmq.host` or by using Postman to send HTTP GET ti the same URL and find line with:
       Line: `spring.rabbitmq.host" : "localhost",`
