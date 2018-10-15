@@ -164,6 +164,10 @@ Instructions for accessing enabler resources from [EnablerLogicExample](https://
 
 During the development and testing it is convenient to run enabler logic in IDE on local machine. In that case follow steps in [this document](https://github.com/symbiote-h2020/SymbioteEnabler/wiki/Running-Custom-Enabler-Logic-from-IDE).
 
-### 5. [Resource Description Examples](https://github.com/symbiote-h2020/SymbioteCloud/wiki/5-Resource-Description-Examples)
-##### 5.1. [JSON Description Examples](https://github.com/symbiote-h2020/SymbioteCloud/wiki/5.1-JSON-Description-Examples)
-##### 5.2. [RDF Description Examples](https://github.com/symbiote-h2020/SymbioteCloud/wiki/5.2-RDF-Description-Examples)
+### 5. Creating custom Domain Specific Interface (DSI)
+
+[Here](https://github.com/symbiote-h2020/DomainSpecificInterfaceSMEUR) are instructions for creating custom DSI and [here](https://github.com/symbiote-h2020/DomainSpecificInterfaceSMEUR) is example which is used in Smart Mobility and Ecological Urban Routing use case.
+
+### 6. [Resource Description Examples](https://github.com/symbiote-h2020/SymbioteCloud/wiki/5-Resource-Description-Examples)
+##### 6.1. [JSON Description Examples](https://github.com/symbiote-h2020/SymbioteCloud/wiki/5.1-JSON-Description-Examples)
+##### 6.2. [RDF Description Examples](https://github.com/symbiote-h2020/SymbioteCloud/wiki/5.2-RDF-Description-Examples)
