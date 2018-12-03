@@ -62,6 +62,9 @@ $ wget https://github.com/symbiote-h2020/SymbioteEnabler/raw/master/resources/do
 ```
 * In some YML files are parts that are configuring PROXY. If you use proxy it should be uncommented and changed according to your proxy server and if you do not use it please comment those parts by putting # in the beginning of line. Parameters related to proxy are: JAVA_HTTP_PROXY, JAVA_HTTPS_PROXY, JAVA_SOCKS_PROXY and JAVA_NON_PROXY_HOSTS.
 
+### _**Important Note:**_
+The compose files have been configured to block incoming external traffic to components other than the _nginx_ when _**docker compose**_ is used. However, this is not possible when using _**docker swarm**_. Consequently, the Platform Owners need to block the incoming external traffic to components by using other means e.g. iptables in all the swarm nodes.
+
 ### 2. Configuring and starting components depending on your preferred deployment
 
 Here is table with instructions based on preferred deployment:
