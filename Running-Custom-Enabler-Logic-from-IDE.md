@@ -47,7 +47,7 @@ $ ssh -L 8001:localhost:8001 user-name@remote-host
     - Destination: remote-host:5671
 
 ### 2. Create properties file for running in IDE 
-Create property file `EnablerLogicProperties/EnablerLogicExample-localhost.properties` with following content:
+Create property file `EnablerConfigProperties/EnablerLogicExample-localhost.properties` with following content:
 
 ```
 logging.level.eu.h2020.symbiote=DEBUG
